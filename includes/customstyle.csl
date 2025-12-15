@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="en-GB">
+  <info>
+    <title>Software and Repository Style</title>
+    <id>software-repo-style</id>
+    <link href="http://example.com" rel="self"/>
+    <category citation-format="author-date"/>
+    <category field="science"/>
+    <updated>2025-12-11T13:45:38+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+  </info>
+  <macro name="software-citation">
+    <names variable="author" suffix=". ">
+        <name>
+            <name-part name="given"/>
+            <name-part name="family"/>
+        </name>
+    </names>
+
+    <text variable="title" suffix=". "/>
+    <text variable="publisher" prefix="" suffix=", "/>
+    
+    
+    <date variable="issued" delimiter="-">
+        <date-part name="year"/>
+        <date-part name="month" form="numeric-leading-zeros"/>
+        <date-part name="day" form="numeric-leading-zeros" suffix="."/>
+    </date>
+  </macro>
+
+  <citation>
+    <sort>
+        <key variable="author"/>
+        <key variable="issued" sort="descending"/>
+    </sort>
+    <layout>
+        <text variable="citation-number" prefix="[" suffix="] " />
+    </layout>
+  </citation>
+
+  <bibliography>
+    <sort>
+        <key variable="author"/>
+        <key variable="issued" sort="descending"/>
+    </sort>
+    <layout>
+        <text variable="citation-number" prefix="[" suffix="] " />
+        <text macro="software-citation"/>
+    </layout>
+  </bibliography>
+</style>
